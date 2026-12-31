@@ -1,0 +1,35 @@
+Package: VeccProbit
+Title: Linear-Cost Predictive Probabilities in Probit Gaussian Process Models
+Version: 0.1.0
+Authors@R:
+    person("Tomotaka", "Momozaki", email = "momozaki.stat@gmail.com",
+           role = c("aut", "cre"))
+Description: Predictive probabilities for probit models with Gaussian process
+    priors, computed as a ratio of multivariate normal probabilities following
+    Cao, Durante and Genton (2022) <doi:10.1080/10618600.2022.2036614> and
+    evaluated with the Vecchia approximation of Cao and Katzfuss (2025)
+    <doi:10.1080/01621459.2025.2546586>, in linear time and memory after a
+    one-time setup. The numerator and the denominator use the same Monte Carlo
+    samples, which reduces the Monte Carlo error of their ratio. Provides
+    separation-of-variables ('VSOV') and minimax exponential tilting ('VMET')
+    estimators, marginal-likelihood evaluation and grid-search estimation of the
+    covariance hyperparameters, and optional 'OpenMP' parallelism.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Language: en-US
+Roxygen: list(markdown = TRUE)
+LinkingTo: Rcpp, RcppArmadillo
+Imports: Rcpp
+SystemRequirements: C++17
+Suggests:
+    testthat (>= 3.0.0),
+    TruncatedNormal,
+    knitr,
+    rmarkdown,
+    spelling
+VignetteBuilder: knitr
+URL: https://github.com/t-momozaki/VeccProbit,
+    https://t-momozaki.github.io/VeccProbit/
+BugReports: https://github.com/t-momozaki/VeccProbit/issues
+Config/testthat/edition: 3
+Config/roxygen2/version: 8.1.1

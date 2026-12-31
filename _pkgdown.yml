@@ -1,0 +1,37 @@
+url: https://t-momozaki.github.io/VeccProbit/
+
+template:
+  bootstrap: 5
+  bslib:
+    primary: "#0054AD"
+
+reference:
+- title: Prediction
+  desc: >
+    Predictive probabilities for a probit Gaussian process model, computed as a
+    ratio of multivariate normal probabilities under the Vecchia approximation.
+  contents:
+  - pred_prob
+  - pred_prob_est_gp
+
+- title: Hyperparameters
+  desc: >
+    Evaluating the marginal likelihood and maximizing it over a grid.
+  contents:
+  - log_marginal_likelihood
+  - estimate_gp_params
+
+- title: Covariance
+  desc: Building the covariance and cross-covariance for the supported kernels.
+  contents:
+  - build_omega
+
+- title: internal
+  contents:
+  - VeccProbit-package
+
+articles:
+- title: Get started
+  navbar: ~
+  contents:
+  - VeccProbit

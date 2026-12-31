@@ -1,0 +1,71 @@
+Third-party copyright notices for the VeccProbit package
+========================================================
+
+VeccProbit as a whole is distributed under the MIT license (see the LICENSE
+file). One routine in the bundled C++ code is derived from a third-party source
+whose copyright notice and license terms are reproduced below, as required by
+that license. The source is under a permissive (MIT-compatible) license; no
+GPL-licensed source code is included in this package.
+
+
+-------------------------------------------------------------------------
+1. Botev minimax-tilting toolbox  (BSD-3-Clause)
+-------------------------------------------------------------------------
+
+The numerically stable logarithm of a normal probability difference,
+
+    lnNpr(a, b) = log( Phi(b) - Phi(a) )
+
+implemented in src/met/numerics.cpp, follows the three-case tail split of
+Zdravko Botev's MATLAB "Truncated Normal and Student's t-distribution toolbox"
+(MATLAB Central File Exchange submission #53796), which accompanies:
+
+    Z. I. Botev (2017), "The Normal Law Under Linear Restrictions:
+    Simulation and Estimation via Minimax Tilting", Journal of the Royal
+    Statistical Society, Series B, 79(1), pp. 1-24.
+
+The routine derived from that BSD-3-licensed MATLAB source is:
+
+    * lnNpr  (src/met/numerics.cpp)
+
+Original license text (MATLAB File Exchange #53796, license.txt):
+
+  Copyright (c) 2016, Zdravko Botev
+  All rights reserved.
+
+  Redistribution and use in source and binary forms, with or without
+  modification, are permitted provided that the following conditions are
+  met:
+
+      * Redistributions of source code must retain the above copyright
+        notice, this list of conditions and the following disclaimer.
+      * Redistributions in binary form must reproduce the above copyright
+        notice, this list of conditions and the following disclaimer in
+        the documentation and/or other materials provided with the distribution
+      * Neither the name of the University of New South Wales nor the names
+        of its contributors may be used to endorse or promote products derived
+        from this software without specific prior written permission.
+
+  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+  AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+  IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+  ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE
+  LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+  CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+  SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+  INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+  CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+  ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+  POSSIBILITY OF SUCH DAMAGE.
+
+
+-------------------------------------------------------------------------
+2. Inverse normal CDF rational approximation
+-------------------------------------------------------------------------
+
+The rational approximation to the inverse standard-normal CDF in
+src/met/numerics.cpp (qnorm_lin), including its refinement by a single step of
+Halley's method, follows the algorithm published by Peter J. Acklam on his web
+page "An algorithm for computing the inverse normal cumulative distribution
+function". The page permits use of the algorithm for any purpose and asks that
+credit be given.

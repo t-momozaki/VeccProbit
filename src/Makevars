@@ -1,0 +1,20 @@
+# SHLIB_OPENMP_CXXFLAGS enables the OpenMP parallelism in the Monte Carlo loop
+# (opt-in via n_threads; the default is serial). LAPACK/BLAS come with
+# RcppArmadillo for the small (m+1) x (m+1) conditioning-block solves, and FLIBS
+# supplies the Fortran runtime they need; this package has no Fortran of its own.
+PKG_CXXFLAGS = $(SHLIB_OPENMP_CXXFLAGS)
+PKG_LIBS = $(SHLIB_OPENMP_CXXFLAGS) $(LAPACK_LIBS) $(BLAS_LIBS) $(FLIBS)
+
+# R compiles src/*.cpp but does not recurse into subdirectories, so objects below
+# the top level have to be named. Keep this list in step with src/.
+OBJECTS = RcppExports.o \
+          rcpp_interface.o \
+          kernels.o \
+          met/numerics.o \
+          met/lattice.o \
+          vecc/vecchia.o \
+          vecc/tilting.o \
+          vecc/integrand.o \
+          vecc/reorder.o \
+          vecc/cdf.o \
+          probit/ratio.o
